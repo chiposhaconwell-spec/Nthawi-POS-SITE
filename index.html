@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nthawi POS — Cloud Point of Sale &amp; Digital Receipts</title>
+  <meta name="description" content="Nthawi POS is a modern cloud point-of-sale platform by Corn B Technologies Limited featuring inventory management, billing, and automated digital PDF receipts via WhatsApp." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent-bg: #f0fdfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ccfbf1;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #e2f8f5;
+      max-width: 640px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .hero-cta:hover {
+      opacity: 0.92;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .policy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .policy-box ul {
+      margin: 0.6rem 0 1rem 1.25rem;
+      color: var(--muted);
+    }
+
+    .policy-box li {
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-box {
+      background: var(--accent-bg);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    .contact-list li {
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .contact-list a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="#top" class="brand">Nthawi POS</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#data-deletion">Data Deletion</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <span class="badge">Cloud Point of Sale Software</span>
+      <h1>Nthawi POS</h1>
+      <p>
+        Fast, reliable multi-tenant point-of-sale software for retail shops and growing businesses.
+        Manage inventory, track daily sales, and automatically deliver branded digital PDF receipts
+        to customers via WhatsApp.
+      </p>
+      <a href="#contact" class="hero-cta">Contact Our Team</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="features">
+      <h2>Built for Everyday Retail Operations</h2>
+      <p>
+        Nthawi POS helps merchants run their counters efficiently across single or multiple branches,
+        replacing paper clutter with instant digital documentation and real-time sales visibility.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Multi-Tenant Store Management</h3>
+          <p>
+            Each business operates in an isolated workspace with its own branding, catalog,
+            cashier logins, and daily sales reports.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Automated WhatsApp PDF Receipts</h3>
+          <p>
+            When a customer opts in at checkout, Nthawi POS generates a clear PDF receipt showing
+            the merchant's store details and delivers it straight to WhatsApp.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Smart Inventory &amp; Compliance</h3>
+          <p>
+            Monitor stock levels in real time, review cashier shift summaries, and maintain
+            organized digital tax and transaction records.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy-policy">
+      <h2>Privacy Policy</h2>
+      <div class="policy-box">
+        <p><strong>Effective Date:</strong> December 2026</p>
+        <p>
+          <strong>Nthawi POS</strong> is operated by <strong>Corn B Technologies Limited</strong>.
+          This Privacy Policy explains how we handle customer and merchant information when
+          providing point-of-sale software and automated WhatsApp receipt delivery.
+        </p>
+
+        <h3>1. Information We Process</h3>
+        <ul>
+          <li><strong>Merchant Account Information:</strong> Business name, branch address, product catalog, and transaction records entered by authorized store staff.</li>
+          <li><strong>Customer Receipt Information:</strong> Customer phone numbers provided voluntarily at checkout for the purpose of receiving a digital PDF receipt, along with receipt line items and totals.</li>
+        </ul>
+
+        <h3>2. How We Use Information</h3>
+        <ul>
+          <li>To generate digital PDF sales receipts displaying the merchant's store name and transaction summary.</li>
+          <li>To send transactional utility messages and receipt attachments through the Meta WhatsApp Cloud API strictly upon customer opt-in at checkout.</li>
+          <li>To provide technical support, audit delivery status, and prevent system abuse.</li>
+        </ul>
+
+        <h3>3. Messaging Consent &amp; No Spam Commitment</h3>
+        <p>
+          Nthawi POS only sends automated receipts to phone numbers submitted with customer consent
+          at the point of purchase. We do not sell, rent, or trade customer phone numbers to third
+          parties for unrelated marketing.
+        </p>
+
+        <h3>4. Data Security &amp; Retention</h3>
+        <p>
+          Transaction and receipt records are stored using secure cloud infrastructure with access
+          restricted to authorized merchant personnel and system administrators.
+        </p>
+      </div>
+    </section>
+
+    <section id="data-deletion">
+      <h2>User Data Deletion &amp; Opt-Out</h2>
+      <div class="policy-box">
+        <p>
+          Customers who wish to stop receiving WhatsApp receipts from Nthawi POS or request removal
+          of their phone number from our delivery logs can contact us directly at
+          <a href="mailto:support@nthawitechnologies.com">support@nthawitechnologies.com</a> or
+          <a href="mailto:cornbtechnologies@gmail.com">cornbtechnologies@gmail.com</a> with the
+          subject line <strong>"Data Deletion Request"</strong> and the phone number in question.
+          Verified requests are processed within 7 business days.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact &amp; Company Information</h2>
+      <div class="contact-box">
+        <p>
+          <strong>Nthawi POS</strong> is a software product developed and operated by
+          <strong>Corn B Technologies Limited</strong>.
+        </p>
+        <ul class="contact-list">
+          <li><strong>Company:</strong> Corn B Technologies Limited</li>
+          <li><strong>Address:</strong> Luangwa House, Shop No. 3, Cairo Road, Lusaka, Zambia</li>
+          <li><strong>Support Email:</strong> <a href="mailto:support@nthawitechnologies.com">support@nthawitechnologies.com</a></li>
+          <li><strong>Business Email:</strong> <a href="mailto:cornbtechnologies@gmail.com">cornbtechnologies@gmail.com</a></li>
+          <li><strong>Phone:</strong> <a href="tel:+260976197058">+260 976 197 058</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Nthawi POS</strong> is a product of <strong>Corn B Technologies Limited</strong>.</p>
+    <p>&copy; 2026 Corn B Technologies Limited. All rights reserved.</p>
+  </footer>
+</body>
+</html>
